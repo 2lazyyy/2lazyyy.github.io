@@ -1,0 +1,39 @@
+---
+import type { PostFolder } from "../utils/post-folders";
+import { getPostUrl } from "../utils/post-folders";
+import PostFolderTree from "./PostFolderTree.astro";
+
+interface Props {
+  folders: PostFolder[];
+}
+
+const { folders } = Astro.props;
+---
+
+{folders.map((folder) => (
+  <details>
+    <summary>
+      <span class="folder-icon" aria-hidden="true">📁</span>
+      <strong>{folder.name}</strong>
+    </summary>
+    {folder.folders.length > 0 && (
+      <ul>
+        <li>
+          <PostFolderTree folders={folder.folders} />
+        </li>
+      </ul>
+    )}
+    {folder.posts.length > 0 && (
+      <ul>
+        {folder.posts.map((post) => (
+          <li>
+            <a href={getPostUrl(post)}>
+              <span aria-hidden="true">📄</span>
+              {post.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </details>
+))}

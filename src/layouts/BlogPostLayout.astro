@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "./Base.astro";
+import { getPostFolderNames } from "../utils/post-folders";
 
 const { post } = Astro.props;
 
@@ -8,15 +9,13 @@ const {
   description,
   pubDate,
   updatedDate,
-  category,
   tags,
   author,
 } = post.data;
+const folderName = getPostFolderNames(post)[0] ?? "Posts";
 
-const readingTime = Math.max(
-  1,
-  Math.ceil(post.body.split(/\s+/).length / 200)
-);
+const wordCount = (post.body ?? "").trim().split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 ---
 
 <BaseLayout
@@ -28,8 +27,8 @@ const readingTime = Math.max(
     <article>
       <header class="mb-12">
       <div class="mb-4 flex flex-wrap gap-2">
-        <a href={`/${encodeURIComponent(category.toLowerCase())}`}>
-          {category}
+        <a href={`/${encodeURIComponent(folderName.toLowerCase())}`}>
+          {folderName}
         </a>
 
         {

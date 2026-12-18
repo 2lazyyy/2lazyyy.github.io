@@ -1,7 +1,6 @@
 ---
 title: "A guide to Hunting vulnerabilities in open-source. Part 1: Reverse Engineering CVE-2026-34486 and CVE-2026-29146"
 date: 2026-07-05
-categories: [Security, White-box, Code review, Vulnerability research]
 tags:
   [
     Security,

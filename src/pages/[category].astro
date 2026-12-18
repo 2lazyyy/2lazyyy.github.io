@@ -1,52 +1,49 @@
 ---
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import PostFolderTree from "../components/PostFolderTree.astro";
+import {
+  buildPostFolderTree,
+  getPostFolderNames,
+} from "../utils/post-folders";
 import BaseLayout from "../layouts/Base.astro";
 
 export async function getStaticPaths() {
   const posts: CollectionEntry<"blog">[] = await getCollection("blog");
-  const categories = [
-    ...new Set(posts.map((post) => post.data.category)),
+  const folders = [
+    ...new Set(
+      posts
+        .map((post) => getPostFolderNames(post)[0])
+        .filter((folderName): folderName is string => Boolean(folderName)),
+    ),
   ];
 
-  return categories.map((category) => ({
-    params: { category: category.toLowerCase() },
+  return folders.map((folderName) => ({
+    params: { category: folderName.toLowerCase() },
     props: {
-      category,
-      posts: posts.filter((post) => post.data.category === category),
+      folderName,
+      posts: posts.filter(
+        (post) => getPostFolderNames(post)[0] === folderName,
+      ),
     },
   }));
 }
 
-const { category, posts } = Astro.props as {
-  category: string;
+const { folderName, posts } = Astro.props as {
+  folderName: string;
   posts: CollectionEntry<"blog">[];
 };
+const folders = buildPostFolderTree(posts);
 ---
 
 <BaseLayout
-  title={`${category} | 2lazy`}
-  description={`Articles about ${category}.`}
+  title={`${folderName} | 2lazy`}
+  description={`Browse posts in ${folderName}.`}
 >
   <main class="mx-auto max-w-6xl px-6 py-16">
-    <h1 class="text-4xl font-bold">{category}</h1>
-    <div class="category-tree" aria-label={category}>
-      <details>
-        <summary>
-          <span class="folder-icon" aria-hidden="true">📁</span>
-          <strong>{category}</strong>
-        </summary>
-        <ul>
-          {posts.map((post) => (
-            <li>
-              <a href={`/posts/${post.id}`}>
-                <span aria-hidden="true">📄</span>
-                {post.data.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
+    <h1 class="text-4xl font-bold">{folderName}</h1>
+    <div class="category-tree" aria-label={folderName}>
+      <PostFolderTree folders={folders} />
     </div>
   </main>
 </BaseLayout>

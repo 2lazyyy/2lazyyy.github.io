@@ -13,16 +13,11 @@ const blog = defineCollection({
       if (!value || typeof value !== "object") return value;
 
       const data = value as Record<string, unknown>;
-      const categories = data.categories;
 
       return {
         ...data,
         description: data.description ?? data.title ?? "",
         pubDate: data.pubDate ?? data.date,
-        category:
-          data.category ??
-          (Array.isArray(categories) ? categories[0] : categories) ??
-          "Uncategorized",
         author: data.author ?? "2lazy",
       };
     },
@@ -31,7 +26,6 @@ const blog = defineCollection({
       description: z.string(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      category: z.string(),
       tags: z.array(z.string()).default([]),
       author: z.string(),
       cover: z.string().optional(),

@@ -1,7 +1,6 @@
 ---
 title: "Homelabbing Part 4: Setting up DNS with SSL on my Local Area Network (LAN)"
 date: 2026-08-16
-categories: [Homelabbing]
 tags: [Homelabbing, Hardware, Proxmox, Self Hosting, Hosting, Cloud Free, VPN, Remote, Security]
 ---
 
@@ -20,17 +19,17 @@ I am running adguard home, so I will go to my DNS rewrites to set the domain to 
 
 Leaving all of it aside here I managed to configure the homelab.lan domain:
 
-![](../assets/images/image-26.png)
+![](../../assets/images/image-26.png)
 
-![](../assets/images/image-27.png)
+![](../../assets/images/image-27.png)
 
 We'll add a proxy host by going to our nginx instence and `Hosts -> Proxy Hosts` 
 
-![](../assets/images/image-28.png)
+![](../../assets/images/image-28.png)
 
 and then I just added the adguard host for the same settings just changing it to `home.homelab.lan` and it worked perfectly.
 
-![](../assets/images/image-29.png)
+![](../../assets/images/image-29.png)
 
 Now I need to make a SSL certificate for my services to use. You do this by running this command on your linux instence (not in your homelab)
 
@@ -40,10 +39,10 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout server.key -out serv
 
 Next in NPM go to certificated and put in the name and the server key alongside the .crt file, after that you will have a custom certificate. Go to `proxy hosts -> SSL` and import your custom SSL certificate just like this:
 
-![](../assets/images/image-30.png)
+![](../../assets/images/image-30.png)
 
 By the way, if you're using something like a VPN mesh, if you're doing all of this locally configure it in the VPN DNS settings. For me it's tailscale and I configured it in that and it should be working for you if it worked for me.
 
-![](../assets/images/image-31.png)
+![](../../assets/images/image-31.png)
 
 That's all. See ya!

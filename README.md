@@ -1,5 +1,11 @@
 # Astro Starter Kit: Basics
 
+## Posts
+
+Organize Markdown posts in nested folders under `posts/`. The folder hierarchy
+is used to build the folder tree on the Categories page; post titles and
+metadata stay in each Markdown file's frontmatter.
+
 ```sh
 npm create astro@latest -- --template basics
 ```

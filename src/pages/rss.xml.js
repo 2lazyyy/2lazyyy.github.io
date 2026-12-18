@@ -1,5 +1,6 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
+import { getPostUrl } from "../utils/post-folders";
 
 export async function GET(context) {
   const posts = await getCollection("blog", ({ data }) => {
@@ -21,7 +22,7 @@ export async function GET(context) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: `/posts/${post.id}/`,
+      link: `${getPostUrl(post)}/`,
     })),
   });
 }

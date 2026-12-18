@@ -1,7 +1,6 @@
 ---
 title: "Analyzing github Pulls. What is Asan poisoning?"
 date: 2025-12-23 12:00:00
-categories: [QA, Open-Source]
 tags: [white-box, testing, software, QA, coding, programming, debugging, source, code, github, analysis]
 ---
 I was looking at the closed pull requests of a project I am analyzing (here is the github link for the [issue](https://github.com/facebook/zstd/pull/3451)) when I saw this change in the code and couldn't figure out what it is at first, so I decided to dive deeper to learn more about it. 

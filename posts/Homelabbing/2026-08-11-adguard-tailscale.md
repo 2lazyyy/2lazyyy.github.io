@@ -1,7 +1,6 @@
 ---
 title: "Homelabbing Part 1: Setting up docker with portainer, network wide adblocking, password management, and more."
 date: 2026-08-11
-categories: [Homelabbing, Hardware, Proxmox, Self Hosting, Hosting, Cloud Free]
 tags: [Homelabbing, Hardware, Proxmox, Self Hosting, Hosting, Cloud Free]
 ---
 
@@ -19,15 +18,15 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/Proxmo
 
 Next I navigated to the IP and setup guide to see how could i set this up on my router.
 
-![](../assets/images/image.png)
+![](../../assets/images/image.png)
 
 Following the Instructions I logged into my router: LAN -> DHCP server.
 
-![](../assets/images/image-1.png)
+![](../../assets/images/image-1.png)
 
 In the router that I own I couldn't set up primary or secondary DNS because my ISP has deliberately disabled that option. So I had to make adguard my DHCP server. I disabled DHCP in IPv4 as well as IPv6 and set up the DHCP server in adguard.
 
-![](../assets/images/image-2.png)
+![](../../assets/images/image-2.png)
 
 After enabling the server i noticed that not much was different, so i reset the router and run some commands on my windows machine `ipconfig /release` then `ipconfig /renew`. To confirm everything was working I ran `ipconfig /all`
 
@@ -54,7 +53,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/Proxmo
 
 Decided to go with alpine linux cause the default version was using too many resources. It quickly built everything and was ready to go.
 
-![](../assets/images/image-4.png)
+![](../../assets/images/image-4.png)
 
 I plan on setting this up with tailscale tailnet-only access which will make the service on the internet unreachable but reachable for a authenticated tailnet client.
 
@@ -66,16 +65,16 @@ Going further we'll set up BookStack. A knowledge-based wiki, this will serve as
 
 Chose the advanced option to configure some of the system resources, here are my settings:
 
-![](../assets/images/image-8.png)
+![](../../assets/images/image-8.png)
 
 navigating to the ip address and logging with default credentials we confirm that it's up and running
 
-![](../assets/images/image-9.png)
+![](../../assets/images/image-9.png)
 
 
 Next up we are going to set up flatnotes. This time we will do it through docker portainer. First we have to make a directory under docker in our ubuntu server vm.
 
-![](../assets/images/image-10.png)
+![](../../assets/images/image-10.png)
 
 then we are going to use the following docker-compose.yml file:
 
@@ -98,8 +97,8 @@ services:
 
 set up your directory, password and everything as you like by going into your portainer instence -> Dashboard -> Stacks -> Add Stack
 
-![](../assets/images/image-11.png)
+![](../../assets/images/image-11.png)
 
-![](../assets/images/image-12.png)
+![](../../assets/images/image-12.png)
 
 This is all for now. See you in the next one!
