@@ -1,5 +1,5 @@
 ---
-title: "How I found my first vulnerability in Open source software"
+title: "Cyberedu lafayette CTF - Path traversal in javascript"
 date: 2026-08-17
 tags: [Security, White-box, Code, Review, Open-source, analysis]
 ---
