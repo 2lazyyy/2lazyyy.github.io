@@ -1,5 +1,5 @@
 ---
-title: "Cyberedu lafayette CTF - Path traversal in javascript"
+title: "The state of cyber and why what everyone tells you is dogshit"
 date: 2026-08-17
 tags: [Cybersecurity, offsec, security, red team, offensive, rant]
 ---
